@@ -1,0 +1,680 @@
+#define _CRT_SECURE_NO_WARNINGS
+#include<stdio.h>
+#include<stdlib.h>
+#include <conio.h>
+#include<time.h>
+#include<time.h>
+#include <io.h> 
+//HEADER FILES START FOR BEGIN
+
+gaminghub();
+copywrites();
+options();
+
+//HEADER FILES END FOR BEGIN
+
+//HEADER FILES START FOR TIC TAC TOE
+int GAME_1();//main function for tic tac toe
+void structure();//what is displayed on screen
+char box[10] = {'0','1','2','3','4','5','6', '7','8','9' };//0 added to clear ambiguity
+int result();//determines whether game should continue or not
+
+//HEADER FILES END FOR TIC TAC TOE
+
+//HEADER FILES START FOR SNAKY       
+int i, j, height = 20, width = 20;
+int gameover, score;
+int x, y, fruitx, fruity, flag; // x,y are co ordinates of snake, fruitx,fruity are co ordinates of fruit
+//  generate the fruit
+int GAME_2();
+// within the boundary
+ void();
+// Function to draw the boundaries
+void draw();
+void input();
+void logic();              // logic behind the movement
+void snaky();
+//HEADER FILES END FOR SNAKY
+
+//HEADER FILES START FOR 2048
+#define SIZE 4
+#define BORDER 219
+#define UP 72
+#define DOWN 80
+#define LEFT 75
+#define RIGHT 77
+#define ESC 27
+
+int matrix[SIZE + 1][SIZE + 1] = { 0 }, game = 0, score;
+
+void display();
+void Before();
+delay();
+initializer();
+RndmG();	//RANDOM GENERATOR
+void Click(int key);
+void Down();
+void Right();
+void Up();
+void Left();
+int endgame();
+int GAME_3();
+//HEADER FILES END FOR 2048
+
+int main()
+{
+	delay(); delay(); delay(); delay(); delay(); delay();
+	delay(); delay(); delay(); delay(); delay(); delay();
+	system("cls");
+	START();
+	printf(" ENTER THE GAME YOU WANT TO PLAY ");
+	scanf_s("%d", &game);
+	switch (game)
+	{
+	case 1:GAME_1();
+		break;
+	case 2:GAME_2();
+		break;
+	case 3:GAME_3();
+		break;
+	default:
+		printf("ERROR");
+		break;
+	}
+}
+
+//DEFINITION FILES START FOR BEGIN
+
+int START()
+{
+	gaminghub();
+	for (int i = 0; i < 3; i++)
+	{
+		system("color 01");
+		delay();
+		system("color 04");
+		delay();
+		system("color 08");
+		delay();
+		system("color 0A");
+		delay();
+		system("color 0B");
+		delay();
+		system("color 0E");
+		delay();
+	}
+	copywrites(); delay(); delay();
+	options(); delay(); delay();
+	return 0;
+}
+gaminghub()
+{
+	printf("\n"); printf("\n"); printf("\n"); printf("\n");
+	printf("\n"); printf("\n"); printf("\n"); printf("\n");
+
+	printf("\n\t\t\t\t  _____          __  __ _____ _   _  _____      _    _ _    _ ____  ");
+	printf("\n\t\t\t\t / ____|   /\\   |  \\/  |_   _| \\ | |/ ____|    | |  | | |  | |  _ \\ ");
+	printf("\n\t\t\t\t| |  __   /  \\  | \\  / | | | |  \\| | |  __     | |__| | |  | | |_) |");
+	printf("\n\t\t\t\t| | |_ | / /\\ \\ | |\\/| | | | | . ` | | |_ |    |  __  | |  | |  _ < ");
+	printf("\n\t\t\t\t| |__| |/ ____ \\| |  | |_| |_| |\   | |__| |    | |  | | |__| | |_) |");
+	printf("\n\t\t\t\t \\_____/_/    \\_\\_|  |_|_____|_| \\_|\\_____|    |_|  |_|\\____/|____/ ");
+
+
+
+}
+copywrites()
+{
+	system("color 07");
+	system("cls");
+	printf("\n"); printf("\n"); printf("\n"); printf("\n");
+	printf("\t"); printf("\t"); printf("\t"); printf("\t");
+	printf("M"); delay(); printf("A"); delay(); printf("D"); delay(); printf("E"); delay();
+	printf(" B"); delay(); printf("Y"); delay(); printf(" O"); delay(); printf("M"); delay();
+	printf("A"); delay(); printf("I"); delay(); printf("S"); delay(); printf(" A"); delay(); printf("N"); delay();
+	printf("D"); delay(); printf(" R"); delay(); printf("A"); delay();	printf("Z"); delay(); printf("I"); delay(); delay();
+	for (int i = 0; i < 23; i++)
+	{
+		delay(); printf(" \b\b");
+	}
+}
+options() {
+	system("cls");
+	printf("\n"); printf("\n"); printf("\n"); printf("\n");	printf("\t"); printf("\t"); printf("\t"); printf("\t");
+	printf("W"); delay(); printf("H"); delay(); printf("I"); delay(); printf("C"); delay(); printf("H");/*WHICH*/
+	delay(); printf(" G"); delay();	printf("A"); delay(); printf("M"); delay(); printf("E");/*GAME*/ delay();
+	printf(" D"); delay(); printf("O"); delay(); printf(" Y"); delay();	printf("O"); delay(); printf("U");/*DO YOU*/
+	delay(); printf(" W"); delay(); printf("A"); delay(); printf("N"); delay(); printf("T"); delay();/*WANT*/
+	printf(" T"); delay(); printf("O"); delay(); printf(" P"); delay(); printf("L"); delay(); printf("A"); delay(); printf("Y");/*TO PLAY*/
+	delay(); printf(" ?\n"); delay(); delay();/*?*/
+	printf("\n 1 : "); delay(); printf("T"); delay(); printf("I"); delay(); printf("C "); delay(); printf("T"); delay(); printf("A");
+	delay(); printf("C"); delay(); printf(" T"); delay(); printf("O"); delay(); printf("E"); delay();/*1:TIC TAC TOE*/
+	printf("\n 2 : "); delay(); printf("S"); delay(); printf("N"); delay(); printf("A"); delay(); printf("K"); delay(); printf("Y");/*3 : SNAKY*/
+	printf("\n 3 : "); delay(); printf("2"); delay(); printf("0"); delay(); printf("4"); delay(); printf("8\n\n");/*2 : 2048*/
+	delay(); delay();
+}
+delay()
+{
+	for (int i = 0; i < 100000000; i++) {
+	}
+}
+//DEFINITION FILES END FOR BEGIN
+
+
+//DEFINITIONS FOR 2048 START 
+int GAME_3()
+{
+	score = 20480;
+	system("color 0F");//general color of game
+	int arw;      //BASICALLY THESE
+	char key, cont;	  //THREE ARE CONVERSIONS
+	key = DOWN;	  //TO SPECIFIC TYPE 
+	initializer();
+	display();
+	while (1)
+	{
+		key = _getch();
+		arw = key;
+		Click(key);
+		if (endgame() == 1)
+		{
+			break;
+		}
+		endgame();
+	}
+	printf("\nYOU LOST");
+	printf("\n DO YOU WISH TO PLAY AGAIN ? \n YES(Y)\tNO(N)");
+	scanf("%c", &cont);
+	if (cont == 'Y')
+	{
+		score = 20480;
+		goto G3;
+	}
+}
+void display() {//WHATS DISPLAYED ON SCREEN
+	int i, j;
+	system("cls");//CLEARS SCREEN
+	system("color 08");
+	Before();
+	for (i = 0; i < SIZE; i++)
+	{
+		printf("\t\t\t\t %c", BORDER);
+
+		for (j = 0; j < SIZE; j++)
+		{
+			if (matrix[i][j] == 0)
+			{
+				printf("      ");//SPACES FOR ZERO NUMBER
+			}
+			else
+			{
+				printf(" %4d ", matrix[i][j]);
+			}
+
+		}
+
+		printf(" %c\n\t\t\t\t %c                         %c\n", BORDER, BORDER, BORDER);
+	}
+
+	printf("\t\t\t\t %c%c%c%c%c%c%c%c%c", BORDER, BORDER, BORDER, BORDER, BORDER, BORDER, BORDER, BORDER, BORDER);
+	printf("%c%c%c%c%c%c%c%c%c", BORDER, BORDER, BORDER, BORDER, BORDER, BORDER, BORDER, BORDER, BORDER);
+	printf("%c%c%c%c%c%c%c%c%c", BORDER, BORDER, BORDER, BORDER, BORDER, BORDER, BORDER, BORDER, BORDER);
+
+}
+void Before()
+{
+	//UPPER ELEMENT OF DISPLAY
+
+	printf("\n\t\t\t      ___     ___    _  _      ___   ");
+	printf("\n\t\t\t     |__ \\   / _ \\  | || |    / _ \\  ");
+	printf("\n\t\t\t        ) | | | | | | || |_  | (_) | ");
+	printf("\n\t\t\t       / /  | | | | |__   _|  > _ <  ");
+	printf("\n\t\t\t      / /_  | |_| |    | |   | (_) | ");
+	printf("\n\t\t\t     |____|  \\___/     |_|    \\___/  ");
+
+	printf("\n\n\t\t\t\t\t\t\t\t SCORE = %d", score);
+
+	printf("\n\n\n");
+	printf("\t\t\t\t %c%c%c%c%c%c%c%c%c", BORDER, BORDER, BORDER, BORDER, BORDER, BORDER, BORDER, BORDER, BORDER);
+	printf("%c%c%c%c%c%c%c%c%c", BORDER, BORDER, BORDER, BORDER, BORDER, BORDER, BORDER, BORDER, BORDER);
+	printf("%c%c%c%c%c%c%c%c%c\n", BORDER, BORDER, BORDER, BORDER, BORDER, BORDER, BORDER, BORDER, BORDER);
+}
+initializer()
+{
+	//initial value in the table
+	matrix[0][3] = 2;
+	matrix[1][0] = 16;
+	matrix[2][2] = 32;
+	matrix[3][3] = 8;
+}
+RndmG()
+{	/*RANDOM GENERATOR WHERE NEW NUMBER WILL BE PLACED*/
+	int i, j, one, two, add;
+	srand(time(NULL));
+	one = rand() % SIZE;         //Random value for rows 
+	srand(time(NULL));
+	two = rand() % SIZE;	     //Random value for column
+	if ((one + two) % 2 == 0)
+	{
+		add = 2;
+	}
+	else
+	{
+		add = 4;
+	}
+	for (i = 0; i < one; i++)
+	{
+		for (j = two; j < SIZE; j++)
+		{
+			if (matrix[i][j] == 0)
+			{
+				matrix[i][j] = add;
+				return;
+			}
+		}
+	}
+
+
+}
+void Click(int key)
+{	//this basically detect and implements on keys
+	/*SIMPLE SWITCH STATEMENTS TO ACTIVATE MOVING FUNCTIONS*/
+	switch (key)
+	{
+	case UP:
+	{
+		Up();
+	}
+	break;
+	case DOWN:
+	{
+		Down();
+	}
+	break;
+	case LEFT:
+	{
+		Left();
+	}
+	break;
+	case RIGHT:
+	{
+		Right();
+	}
+	break;
+	case ESC:
+	{
+		system("cls");
+		printf("\n\n\n\t\tTHANK YOU FOR PLAYING IN GAMING HUB BY OMAIS AND RAZI\n\n");
+		system("PAUSE");
+		main();
+	}
+	break;
+	default:
+		return 0;
+		break;
+	}
+	RndmG();
+	score = score - 10;
+	display();
+}
+/*THERE ARE FOUR LOOPS IN EACH FUNCTION
+ FIRST WILL MOVE THROUGH MATRIX
+ SECOND IS INFINITE SO EVERY THING RUNS UNTIL IT BREAKS ITSELF
+ THIRD WILL CHECK FOR SPACES
+ FOURTH WILL INCREMENT THE VALUES */
+void Down()
+{
+	int i, j;
+	for (int j = 0; j < SIZE; j++) //FIRST LOOP
+	{
+		i = 2;
+		while (1)//SECOND LOOP
+		{
+			while (matrix[i][j] == 0) //THIRD LOOP
+			{
+				if (i == -1)
+				{
+					break;
+				}
+				i--;
+			}
+			if (i == -1)
+			{
+				break;
+			}
+			while (i < SIZE - 1 && (matrix[i + 1][j] == 0 || matrix[i][j] == matrix[i + 1][j])) //FOURTH LOOP
+			{
+				matrix[i + 1][j] += matrix[i][j];
+				matrix[i][j] = 0;
+				i++;
+			}
+			i--;
+		}
+	}
+}
+void Right()
+{
+	int j, i;
+	for (int i = 0; i < SIZE; i++) //FIRST LOOP
+	{
+		j = 2;
+		while (1)//SECOND LOOP
+		{
+			while (matrix[i][j] == 0) //THIRD LOOP
+			{
+				if (j == -1)
+				{
+					break;
+				}
+				j--;
+			}
+			if (j == -1)
+			{
+				break;
+			}
+			while (j < SIZE - 1 && (matrix[i][j + 1] == 0 || matrix[i][j] == matrix[i][j + 1])) //FOURTH LOOP
+			{
+				matrix[i][j + 1] += matrix[i][j];
+				matrix[i][j] = 0;
+				j++;
+			}
+			j--;
+		}
+	}
+}
+void Up()
+{
+	int i, j;
+	for (int j = 0; j < SIZE; j++) //FIRST LOOP
+	{
+		i = 1; //LEAST
+		while (1)
+		{
+			while (matrix[i][j] == 0)
+			{
+				if (i == SIZE)
+				{
+					break;
+				}
+				i++;
+			}
+			if (i == SIZE)
+			{
+				break;
+			}
+			while (i > 0 && (matrix[i - 1][j] == 0 || matrix[i][j] == matrix[i - 1][j])) //FOURTH LOOP
+			{
+				matrix[i - 1][j] += matrix[i][j];
+				matrix[i][j] = 0;
+				i--;
+			}
+			i++;
+		}
+	}
+
+}
+void Left()
+{
+	int i, j;
+	for (i = 0; i < SIZE; i++) //FIRST LOOP
+	{
+		j = 1; //LEAST
+		while (1)
+		{
+			while (matrix[i][j] == 0)
+			{
+				if (j == SIZE)
+				{
+					break;
+				j++;
+				}
+			}
+			if (j == SIZE)
+			{
+				break;
+			}
+			while (j > 0 && (matrix[i][j - 1] == 0 || matrix[i][j] == matrix[i][j - 1])) //FOURTH LOOP
+			{
+				matrix[i][j - 1] += matrix[i][j];
+				matrix[i][j] = 0;
+				j--;
+			}
+			j++;
+		}
+	}
+
+}
+int endgame()
+{
+	if (score == 0)
+	{
+		return 1;
+	}
+	else
+	{
+		return 0;
+	}
+}
+//DEFINITIONS FOR 2048 END
+
+
+//DEFINITIONS FOR TIC TAC TOE START
+
+int GAME_1() {
+	//main function of tic tac toe
+	int i = 5, player = 1, choice;
+	char mark, cont;
+	do
+	{
+		system("color F0");
+		structure();
+		player = (player %= 2) ? 1 : 2;
+		printf("\nEnter your choice PLAYER %d ", player);
+		scanf("%1d", &choice);//detects persons choice
+		mark = (player == 1) ? 'X' : 'O';
+		//MARK OF PLAYER 1 IS X AND OF PLAYER 2 IS 0
+		if (choice == 1 && box[1] == '1') box[1] = mark;
+		else if (choice == 2 && box[2] == '2') { box[2] = mark; }
+		else if (choice == 3 && box[3] == '3') { box[3] = mark; }
+		else if (choice == 4 && box[4] == '4') { box[4] = mark; }
+		else if (choice == 5 && box[5] == '5') { box[5] = mark; }
+		else if (choice == 6 && box[6] == '6') { box[6] = mark; }
+		else if (choice == 7 && box[7] == '7') { box[7] = mark; }
+		else if (choice == 8 && box[8] == '8') { box[8] = mark; }
+		else if (choice == 9 && box[9] == '9') { box[9] = mark; }
+		else {
+			printf("INVALID OPTION!!!!!!!!");
+			player--;
+			_getch();//PAUSED WILL WAIT FOR SOME KEY TO BE PRESSED
+		}
+		i = result();
+		player++;
+	} while (i == -1);
+	structure();
+	if (i == 1)
+	{
+		printf("\n PLAYER %d WON", --player);/*win value*/
+	}
+	else
+	{
+		printf("GAME DRAWN");
+	}
+}
+int result()
+{	//TYPICAL CASES TO PREDICT WIN
+	if (box[1] == box[2] == box[3])				  return 1;
+	else if (box[1] == box[4] && box[4] == box[7])return 1;
+	else if (box[1] == box[5] && box[5] == box[9])return 1;
+	else if (box[3] == box[5] && box[5] == box[7])return 1;
+	else if (box[3] == box[6] && box[6] == box[9])return 1;
+	else if (box[2] == box[5] && box[5] == box[8])return 1;
+	else if (box[4] == box[5] && box[5] == box[6])return 1;
+	else if (box[7] == box[8] && box[8] == box[9])return 1;
+	else if (box[1] != '1' && box[2] != '2' && box[3] != '3' && box[4] != '4' && box[5] != '5' && box[6] != '6' && box[7] != '7' && box[8] != '8' && box[9] != '9') return 0;
+	else return -1;
+	/*Program will run until return value is -1
+	  program will declare a winner when return is 1
+	   program will declare drawn if return is 0 */
+}
+void structure()
+{
+	system("cls");//MOST IMPORTANT!CLEARS PREVIOUS SCREEN
+
+	//WHATS PRINTED ON SCREEN
+	printf("\n    _______ _____ _____   _______       _____   _______ ____  ______ ");
+	printf("\n   |__   __|_   _/ ____| |__   __|/\\   / ____| |__   __/ __ \\|  ____|");
+	printf("\n      | |    | || |         | |  /  \\ | |         | | | |  | | |__   ");
+	printf("\n      | |    | || |         | | / /\\ \\| |         | | | |  | |  __|  ");
+	printf("\n      | |   _| || |____     | |/ ____ \\ |____     | | | |__| | |____ ");
+	printf("\n      |_|  |_____\\_____|    |_/_/    \\_\\_____|    |_|  \\____/|______|");
+
+	printf("\n\n\n\n\t\t\tPlayer 1 (X)  _____  Player 2 (O)");
+	printf("\n\t\t\t___________________________");
+	printf("\n\t\t\t|       |        |\t   |");
+	printf("\n\t\t\t|   %c   |   %c    |    %c\t   |", box[1], box[2], box[3]);
+	printf("\n\t\t\t|_______|________|_________|");
+	printf("\n\t\t\t|       |        |\t   |");
+	printf("\n\t\t\t|   %c   |   %c    |    %c\t   |", box[4], box[5], box[6]);
+	printf("\n\t\t\t|_______|________|_________|");
+	printf("\n\t\t\t|       |        |\t   |");
+	printf("\n\t\t\t|   %c   |   %c    |    %c\t   |", box[7], box[8], box[9]);
+	printf("\n\t\t\t|_______|________|_________|");
+}
+//DEFINITIONS FOR TIC TAC TOE END
+
+
+//DEFINITIONS FOR SNAKY START
+int GAME_2()
+{
+
+	// Generate boundary
+	setup();
+
+	// Until the game is not over , call the functions 
+	while (!gameover) {
+
+		// Function Call
+		draw();
+		input();
+		logic();
+	}
+}
+void logic()                 // logic behind the movement
+{
+	// sleep(0.01);
+	switch (flag) {                // separate cases for the flag
+	case 1:
+		y--;                      // when 'a' is pressed the snake moves to the left ,i.e y coordinate of snake decremented
+		break;
+	case 2:
+		x++;                      // when 's' is pressed , snake moves to lower end of boundary ,vertically along the height, height increases up to down
+		break;
+	case 3:
+		y++;                      // 'd' is pressed then snake moves to left horizontally
+		break;
+	case 4:
+		x--;                     // 'w' is pressed then snake moves up, height decreases down to up
+		break;
+	default:
+		break;
+	}
+
+	// If the game is over
+	if (x <= 0 || x > height
+		|| y <= 0 || y > width)
+		gameover = 1;
+
+
+
+	if (x == fruitx && y == fruity) { // If snake reaches the fruit
+	label3:
+		fruitx = rand() % 20;
+		if (fruitx == 0)
+			goto label3;
+
+	label4:
+		fruity = rand() % 20;  // generate the new food
+		if (fruity == 0)            // if either of the fruit co ordinate gets equal to the 0 , again generate the food 
+			goto label4;
+		score += 10; // update the score on eating food
+	}
+}
+void input()         // function to take input from keyboard
+{
+	if (_kbhit()) {
+		switch (getch()) {             // asks for key to be pressed on keyboard
+		case LEFT:
+			flag = 1;         /* whenever we press a key , the function to be performed in program gets stored in flag, which will be defined later */
+			break;
+		case DOWN:
+			flag = 2;
+			break;
+		case RIGHT:
+			flag = 3;
+			break;
+		case UP:
+			flag = 4;
+			break;
+		case ESC:             // if x is pressed , the game automatically quits
+			gameover = 1;
+			break;
+		}
+	}
+}
+void draw()
+{
+	system("color 80");
+	system("cls"); // used system cls to remove the repition view of loop and make the screen more visibe to user
+	snaky();
+	for (i = 0; i < height; i++) {
+		for (j = 0; j < width; j++) { /* nested for loops used for drawing the boundary , 219 is the code for black boundary*/
+			if (i == 0 || i == width - 1
+				|| j == 0
+				|| j == height - 1) {
+				printf("%c", 219);
+			}
+			else {                              /* prints the snake with "0", and fruit with code of 221 i.e black rectangle*/
+				if (i == x && j == y)
+					printf("0");
+				else if (i == fruitx
+					&& j == fruity)
+					printf("%c", 221);
+				else
+					printf(" ");        /* black space for printing the remaining boundary*/
+			}
+		}
+		printf("\n");                  // after executing the for loop for printing full width with same height each time, gets to next line i.e one height down//
+	}
+
+	printf("score = %d", score); // prints the score 
+	printf("\n");
+	printf("press ESC to quit the game"); // quits the game
+}
+void setup()
+{
+	gameover = 0;
+
+	// Stores height and width for position of snake in boundary
+	x = height / 2;
+	y = width / 2;
+label1:
+	fruitx = rand() % 20;  /* randomly generates the fruit within the boundary,
+										 if fruit coordinates becomes equalto that on wall , the goto statement causes to again generate fruit randomly*/
+	if (fruitx == 0)
+		goto label1;
+label2:
+	fruity = rand() % 20;
+	if (fruity == 0)
+		goto label2;
+	score = 0;
+}
+void snaky() {
+printf("\n             _____ _   _   ___   _   ____   __");
+printf("\n            /  ___| \\ | | / _ \\ | | / /\\ \\ / /");
+printf("\n            \\ `--.|  \\| |/ /_\\ \\| |/ /  \\ V / ");
+printf("\n             `--. \\ . ` ||  _  ||    \\   \\ /  ");
+printf("\n            /\\__/ / |\\  || | | || |\\  \\  | |  ");
+printf("\n            \\____/\\_| \\_/\\_| |_/\\_| \\_/  \\_/  ");
+printf("\n\n");
+
+}
+//DEFINITIONS FOR SNAKY END
